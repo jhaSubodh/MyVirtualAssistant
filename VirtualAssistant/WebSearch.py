@@ -3,18 +3,20 @@ import pywhatkit
 import webbrowser
 from SpeakListen import speak
 
-
-def searchGoogle(query):
-    if "google" in query.lower():
-        speak("Searching on Google...")
-        query = query.lower().replace("assistant", "").replace("google", "").replace("google search", "").strip()
+def searchWeb(query):
+    if "web" in query.lower():
+        speak("Searching...")
+        # Clean the query by removing specific keywords
+        query = query.lower().replace("assistant", "").replace("web", "").replace("web search", "").strip()
         speak("This is what I found.")
 
         try:
-            pywhatkit.search(query)
-        except pywhatkit.exceptions.WikipediaException:
-            speak("No speakable output available")
-
+            # Construct the search query URL
+            search_url = f"https://www.bing.com/search?q={query}"
+            # Open a new tab with the search query
+            webbrowser.open_new_tab(search_url)
+        except Exception as e:
+            speak(f"An error occurred while searching: {e}")
 
 def searchYouTube(query):
     if "youtube" in query.lower():
@@ -25,7 +27,6 @@ def searchYouTube(query):
         webbrowser.open(web)
         pywhatkit.playonyt(query)
         speak("Here you go sir!")
-
 
 def searchWikipedia(query):
     try:
